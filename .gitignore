@@ -1,0 +1,10 @@
+robin-profile/
+screenshots/
+bookings.yaml
+spaces.yaml
+overrides.yaml
+discover_debug.txt
+scan_output.txt
+trace.zip
+*.log
+__pycache__/

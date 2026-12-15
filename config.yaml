@@ -1,0 +1,70 @@
+# ============================================================
+#  FILL IN: everything in this file is yours to edit.
+# ============================================================
+
+# MIT Sloan's Robin (listed on mitsloanedtech.mit.edu under Student Study Spaces).
+robin_url: "https://dashboard.robinpowered.com/mitsloan"
+# Part of the address that means "you're on Robin, not a login page".
+robin_host: "robinpowered.com"
+
+# The floors your rooms are on: the locations= and levels= numbers from Robin's address bar.
+# discover_spaces.py looks for your rooms on these floors. Add a floor if a room isn't found.
+floors:
+  - {locations: 9851, levels: 2327}
+  - {locations: 21801, levels: 47783}
+
+# The event title Robin asks for when you book.
+title: "Study"
+
+# Rooms in order of preference. Only the code at the start ("E52-090L") has to match Robin.
+# Each 2-hour slot tries the room you got for the previous slot first, then this list top to bottom.
+rooms:
+  # Interview rooms
+  - "E52-090L Student Interview Room"
+  - "E52-090K Student Interview Room"
+  - "E52-090N Student Interview Room"
+  # E52 study rooms
+  - "E52-090B Student Study Room"
+  - "E52-090A Student Study Room"
+  - "E52-090C Student Study Room"
+  - "E52-090D Student Study Room"
+  # - "E52-090E Student Study Room"    # not on Robin's map (scan, 2026-12-14)
+  - "E52-090F Student Study Room"
+  - "E52-090G Student Study Room"
+  - "E52-090H Student Study Room"
+  # E51 study rooms
+  - "E51-214 Student Study Room"
+  - "E51-216 Student Study Room"
+  - "E51-218 Student Study Room"
+  - "E51-220 Student Study Room"
+  - "E51-222 Student Study Room"
+  # Not on Robin's map (scan, 2026-12-14):
+  # - "E51-224 Student Study Room"
+  # - "E51-226 Student Study Room"
+  # - "E51-228 Student Study Room"
+  # - "E51-230 Student Study Room"
+  # - "E51-232 Student Study Room"
+  - "E51-234 Student Study Room"
+  - "E51-236 Student Study Room"
+  - "E51-238 Student Study Room"
+
+# The whole window you want. It's booked as back-to-back slots of slot_hours,
+# e.g. 10:00 AM to 4:00 PM -> 10-12, 12-2, 2-4. Write times like "2:00 PM".
+start: "10:00 AM"                                           # FILL IN
+end: "4:00 PM"                                             # FILL IN
+slot_hours: 2          # Robin's booking length
+
+days_ahead: 2         # 1 = a nightly run books tomorrow. Use Robin's max window to grab rooms earlier.
+weekdays: [Mon, Wed, Thu, Fri]   # days to book; override.py handles exceptions
+
+# Which browser the agent drives: "chromium" (bundled with Playwright) or "msedge"
+# (your installed Edge). Either way it uses its own robin-profile, not your everyday Edge profile.
+browser: msedge
+
+# Safety switch: true = do everything EXCEPT click the final Confirm.
+# Leave true until a few runs look right, then set false.
+dry_run: false
+
+# Phone notifications through ntfy.sh (free, no account). Leave "" to just print.
+# Pick a long random topic, e.g. robin-8f3k2q9x. Anyone who knows it can read the messages.
+ntfy_topic: ""
